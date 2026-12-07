@@ -99,6 +99,19 @@ export function formatRange(checkIn: string, checkOut: string) {
   return `${start} – ${end}`;
 }
 
+/** "Fri 14 – Mon 17 May 2027", "Fri 28 May – Mon 2 Jun 2027", "Thu 30 Dec 2027 – Sun 2 Jan 2028" */
+export function formatStay(checkIn: string, checkOut: string) {
+  const sameYear = checkIn.slice(0, 4) === checkOut.slice(0, 4);
+  const sameMonth = sameYear && checkIn.slice(5, 7) === checkOut.slice(5, 7);
+  const start = dateParts(checkIn, {
+    weekday: "short",
+    day: "numeric",
+    ...(!sameMonth && { month: "short" }),
+    ...(!sameYear && { year: "numeric" }),
+  });
+  return `${start} – ${dateParts(checkOut, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}`;
+}
+
 /** City tax of Tremezzina, per guest and night. */
 export const CITY_TAX = 3.5;
 

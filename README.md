@@ -105,8 +105,10 @@ The app uses EUDIPLO three times:
 1.  **Booking credential (`/booking`):** the server creates a single-use offer
     for the `booking` credential with the pre-authorized code flow. The offer
     expires after 10 minutes. The credential contains `booking_id`, `hotel`,
-    `given_name`, `family_name`, `room_type`, `check_in`, `check_out`, and
-    `guests`.
+    `given_name`, `family_name`, `room_type`, `stay`, `check_in`, `check_out`,
+    and `guests`. The names are written as in `Erika Mustermann`, not in
+    capitals as in the PID, and `stay` is the stay ready to read, such as
+    `Fri 14 – Mon 17 May 2027`.
 1.  **Check-in (`/reception`):** the server starts the `booking-check`
     presentation, which accepts only bookings that The Pearls signed. The
     server then checks that the dates match its own record of the booking.
@@ -122,6 +124,46 @@ The client secret and the EUDIPLO session IDs never reach the browser. Only
 > **Note:** The app keeps bookings in memory. It loses them when it restarts,
 so run only one instance.
 
+## How wallets show the booking
+
+A wallet that supports SD-JWT VC SVG templates, such as Paradym, draws the
+booking card itself, with the guest's name, the room, the stay, and the
+booking number on it. The app serves what the wallet needs:
+
+| Route | Content |
+|---|---|
+| `/vct/booking` | The type metadata: the card name, the claim labels in English and German, and the SVG template with the claim that fills each placeholder. |
+| `/vct/booking/card.svg` | The SVG template, `wallet/card-template.svg`. |
+
+A wallet fetches the type metadata only when the credential type, `vct`, is
+an `https` URL, so the `vct` of the booking is
+`https://pearls.eudi.solutions/vct/booking`. The app builds the `vct` in the
+metadata from the host that the wallet requested, so the two values match.
+Behind a proxy, the proxy must pass the `X-Forwarded-Host` and
+`X-Forwarded-Proto` headers.
+
+> **Caution:** EUDIPLO verifiers compare `vct_values` exactly. The
+`booking-check` presentation must list both
+`https://pearls.eudi.solutions/vct/booking` and
+`urn:demo:the-pearls:booking:1`, the type of the bookings that were issued
+before.
+
+When you edit the template, keep the following in mind:
+
+- Each placeholder, such as `{{family_name}}`, must name an `svg_id` in
+  `lib/booking-type.ts`. This also applies to placeholders in comments.
+  Otherwise, the wallet doesn't draw the card.
+- The wallet inserts claim values as they are. It can't change their case or
+  format, which is why the credential has the `stay` claim.
+- Fixed text is converted to outlines, so the card looks the same without the
+  design fonts. The guest's data is text in Baskerville and Avenir Next, which
+  iPhones have. The wallet's renderer uses only the first font in
+  `font-family`; Android shows its own serif and sans-serif fonts instead.
+- Keep the template self-contained, without scripts, external fonts, or
+  external images, at 856 × 540, the size of an ID card.
+- Restart the app after an edit. The app reads the template once and computes
+  its integrity hash from it.
+
 ## Project structure
 
 The following table describes the main files:
@@ -136,6 +178,10 @@ The following table describes the main files:
 | `app/api/guest-check/route.ts` | Starts the `guest-pid` presentation and applies the age rule. |
 | `app/api/booking-credential/route.ts` | Creates the booking credential offer and returns its status. |
 | `app/api/reception/route.ts` | Starts the `booking-check` presentation and checks the dates. |
+| `app/vct/booking/route.ts` | The type metadata of the booking credential, served at `/vct/booking`. |
+| `app/vct/booking/card.svg/route.ts` | The card template, served at `/vct/booking/card.svg`. |
+| `lib/booking-type.ts` | Builds the type metadata: labels, the template, and its integrity hash. |
+| `wallet/card-template.svg` | The SVG template that wallets draw the booking card with. |
 | `lib/hotel.ts` | The rooms, prices, dates, and the minimum guest age. |
 | `lib/store.ts` | The in-memory store for bookings and reception checks. |
 | `lib/eudiplo.ts` | The EUDIPLO API client. Runs only on the server. |
