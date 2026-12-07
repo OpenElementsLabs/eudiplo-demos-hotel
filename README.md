@@ -1,11 +1,13 @@
 # The Pearls · demo hotel
 
 A small hotel site that shows both directions of EUDI wallets with EUDIPLO
-(tenant `the-pearls`):
+(tenant `the-pearls`).
+
+Live: https://pearls.eudi.solutions (backend: https://service.eudi.solutions)
 
 | Step | Page | EUDIPLO |
 | --- | --- | --- |
-| 1. Pick room and dates | `/` | — |
+| 1. Pick room and dates | `/hotel` | — |
 | 2. Register with the wallet, check the details, confirm | `/book` | **Presentation** `guest-pid`: name, birth date, nationality and address from a Demo Government PID |
 | 3. Booking confirmed, add it to the wallet | `/booking` | **Issuance** of the `booking` credential (`urn:demo:the-pearls:booking:1`) |
 | 4. Arrival at reception | `/reception` | **Presentation** `booking-check`: only bookings signed by The Pearls (own trust list) |
