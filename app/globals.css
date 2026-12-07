@@ -234,10 +234,17 @@ footer.site p { margin: 0; }
   .stepper { gap: 10px; }
   .stepper li + li::before { width: 16px; margin-right: 4px; }
 }
+@media (max-width: 420px) {
+  .stepper { gap: 6px; padding: 28px 12px 0; }
+  .stepper li { gap: 6px; letter-spacing: 0.08em; white-space: nowrap; }
+  .stepper li + li::before { width: 10px; margin-right: 0; }
+}
+@media (max-width: 340px) { .stepper li { font-size: 10px; letter-spacing: 0.04em; } }
 
 /* B · Book: registration column and stay summary */
 .checkout-main { width: 100%; max-width: 1312px; margin: 0 auto; padding: 56px 16px 120px; display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 440px); justify-content: space-between; gap: 40px; align-items: start; }
-@media (max-width: 1080px) { .checkout-main { grid-template-columns: minmax(0, 1fr); } .checkout-main .stay-summary { grid-row: 1; } }
+/* One column: the summary sits above the form. It must not stay sticky, or it slides over the QR code while scrolling. */
+@media (max-width: 1080px) { .checkout-main { grid-template-columns: minmax(0, 1fr); } .checkout-main .stay-summary { grid-row: 1; position: static; } }
 .registration { display: flex; flex-direction: column; gap: 40px; }
 .reg-title h1 { font-size: clamp(44px, 5vw, 64px); margin-bottom: 12px; }
 .reg-title .lead { font-size: 20px; }

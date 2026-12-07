@@ -18,7 +18,7 @@ npm run dev                  # http://localhost:3002
 
 ## Hotel rules (the business logic)
 
-- The guest who books must be **18 or older on the day of arrival** (from the PID's birth date).
+- The guest who books must be **16 or older on the day of arrival** (from the PID's birth date).
 - The guest registration is filled from the verified PID, no typing. The guest checks it and confirms the booking.
 - The total includes the city tax (€3.50 per guest and night).
 - The booking credential carries `check_in` and `check_out`. EUDIPLO sets the

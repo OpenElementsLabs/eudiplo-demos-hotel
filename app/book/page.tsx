@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { countryName, displayName, formatBirthdate, formatLongDate, hotel } from "@/lib/hotel";
+import { countryName, displayName, formatBirthdate, formatLongDate, hotel, MIN_GUEST_AGE } from "@/lib/hotel";
 import { BOOKING_COOKIE, bookings, type Guest } from "@/lib/store";
 import { confirmBooking, scanAgain, startOver } from "../actions";
 import { CheckoutHeader } from "../chrome";
@@ -109,7 +109,7 @@ export default async function Book() {
 
             <p className="rule-note">
               <Icon name="info" size={18} />
-              <span>All guests must be 18 or older on the day of arrival — {formatLongDate(booking.checkIn)}.</span>
+              <span>All guests must be {MIN_GUEST_AGE} or older on the day of arrival — {formatLongDate(booking.checkIn)}.</span>
               {guest && (
                 <span className="met">
                   <Icon name="check" size={16} /> Requirement met

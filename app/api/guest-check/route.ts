@@ -1,10 +1,8 @@
 import { cookies } from "next/headers";
 import { createPresentation, failureMessage, getSession, ids } from "@/lib/eudiplo";
-import { ageOn, formatDate } from "@/lib/hotel";
+import { ageOn, formatDate, MIN_GUEST_AGE } from "@/lib/hotel";
 import { qrDataUrl } from "@/lib/qr";
 import { BOOKING_COOKIE, bookings, type Guest } from "@/lib/store";
-
-const MIN_AGE = 18;
 
 async function currentDraft() {
   const booking = bookings.get((await cookies()).get(BOOKING_COOKIE)?.value);
@@ -56,11 +54,11 @@ export async function GET() {
       address: (pid.address ?? {}) as Guest["address"],
     };
 
-    // Hotel rule: the guest who books must be an adult on the day of arrival.
-    if (!guest.birthdate || ageOn(guest.birthdate, booking.checkIn) < MIN_AGE) {
+    // Hotel rule: the guest who books must be at least MIN_GUEST_AGE years old on the day of arrival.
+    if (!guest.birthdate || ageOn(guest.birthdate, booking.checkIn) < MIN_GUEST_AGE) {
       return Response.json({
         state: "failed",
-        message: `Bookings need a guest aged ${MIN_AGE} or over on arrival (${formatDate(booking.checkIn)}).`,
+        message: `Bookings need a guest aged ${MIN_GUEST_AGE} or over on arrival (${formatDate(booking.checkIn)}).`,
       });
     }
 

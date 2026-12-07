@@ -7,6 +7,9 @@ export const hotel = {
   timeZone: process.env.HOTEL_TIMEZONE ?? "Europe/Rome",
 };
 
+/** The guest who books must be at least this old on the day of arrival. */
+export const MIN_GUEST_AGE = 16;
+
 export const rooms = {
   linen: { photo: "/photos/room-linen.jpg", name: "The Linen Room", size: 32, features: ["Garden view", "Rain shower"], pricePerNight: 480, maxGuests: 2, floor: 2 },
   riva: { photo: "/photos/room-riva.jpg", name: "Riva Junior Suite", size: 48, features: ["Lake view", "Reading nook"], pricePerNight: 720, maxGuests: 2, floor: 3 },
