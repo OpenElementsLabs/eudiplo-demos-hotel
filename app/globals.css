@@ -401,7 +401,7 @@ footer.site p { margin: 0; }
 /* Welcome page (/): what the demo shows, then into the hotel */
 .welcome {
   flex: 1; min-height: 100svh; display: grid; gap: clamp(40px, 4.2vw, 80px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 808px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(808px, 42vw));
   padding: clamp(24px, 2.9vw, 56px) clamp(20px, 5.8vw, 112px) clamp(32px, 2.9vw, 56px) clamp(20px, 6.25vw, 120px);
 }
 .welcome-text { display: flex; flex-direction: column; padding-top: clamp(0px, 1.2vw, 24px); }
@@ -410,16 +410,23 @@ footer.site p { margin: 0; }
 .welcome-step { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-secondary); }
 .welcome h1 { margin: 22px 0 0 -0.04em; font-size: clamp(64px, 8.4vw, 162px); font-weight: 300; line-height: 1; letter-spacing: -0.01em; }
 .welcome h1 em { font-style: italic; }
-.welcome-lead { margin: 40px 0 0; max-width: 740px; font: 400 clamp(22px, 1.7vw, 32px)/1.35 var(--font-display); color: var(--ink-primary); }
-.welcome-note { margin: 28px 0 0; font-size: 15px; color: var(--ink-secondary); }
+.welcome-lead { margin: 32px 0 0; max-width: 740px; font: 400 clamp(22px, 1.7vw, 32px)/1.35 var(--font-display); color: var(--ink-primary); }
+.welcome-test { margin-top: 28px; max-width: 740px; padding: 18px 22px; border: 1px solid var(--line); background: var(--ivory-raised); }
+.welcome-test-title { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-secondary); }
+.welcome-test ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 16px; line-height: 1.45; }
+.welcome-test li { display: flex; gap: 10px; }
+.welcome-test li > span:first-child { flex: none; width: 1.1em; color: var(--green-anchor); }
+.welcome-test strong { font-weight: 500; }
+.welcome-test a { display: inline-block; margin-top: 12px; font-size: 15px; }
+.welcome-note { margin: 22px 0 0; font-size: 15px; color: var(--ink-secondary); }
 .welcome-cta {
-  margin-top: 52px; display: inline-flex; align-items: center; gap: 16px;
+  margin-top: 36px; display: inline-flex; align-items: center; gap: 16px;
   padding: 28px 40px; border-radius: 999px; background: var(--green-anchor); color: var(--on-green-primary);
   font-size: 16px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
   transition: background-color 0.15s;
 }
 .welcome-cta:hover { background: #2a4d3e; }
-.welcome-links { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.welcome-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 36px; }
 .welcome-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-primary); text-decoration: none; }
 .welcome-links a:hover { text-decoration: underline; }
 

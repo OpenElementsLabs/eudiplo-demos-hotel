@@ -16,9 +16,10 @@ npm install
 npm run dev                  # http://localhost:3002
 ```
 
-`/` is the demo intro (demo 02 of 03); the hotel site is at `/hotel`.
-`DEMO_HUB_URL` and `NEXT_DEMO_URL` set the intro's links to the demo
-overview and to the next demo (Demo Government).
+`/` is the demo intro (demo 03 of 03, the end of the tour); the hotel site
+is at `/hotel`. It asks for a test PID from Demo Government: 16 or over to
+pass, under 16 to fail. `DEMO_HUB_URL` and `DEMO_GOV_URL` set its links to
+the demo overview and Demo Government.
 
 ## Hotel rules (the business logic)
 
