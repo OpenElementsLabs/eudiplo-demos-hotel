@@ -10,6 +10,8 @@ wallet, and reception checks that booking at arrival. The app uses the
 The intro page links to the demo overview and to Demo Government, where you
 get a test PID.
 
+Live: https://pearls.eudi.solutions (EUDIPLO backend: https://service.eudi.solutions)
+
 ![The Pearls intro page, with a Step inside button and the test PID to use: a guest aged 16 or over to pass, under 16 to fail.](docs/images/intro.png)
 
 > **Note:** The Pearls isn't a real hotel. It takes no real bookings or
