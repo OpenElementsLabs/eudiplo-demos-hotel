@@ -3,9 +3,7 @@ import { createPresentation, failureMessage, getSession, ids } from "@/lib/eudip
 import {
   adults,
   displayName,
-  formatLongDate,
   formatRange,
-  hotelToday,
   nights,
   roomIdByName,
   rooms,
@@ -56,23 +54,8 @@ export async function GET(request: Request) {
     const bookingId = String(b.booking_id ?? "");
     const checkIn = String(b.check_in ?? "");
     const checkOut = String(b.check_out ?? "");
-    const today = hotelToday();
-
-    // "notToday": the tablet shows "This booking isn't valid for today."
-    if (today < checkIn) {
-      return Response.json({
-        state: "failed",
-        reason: "notToday",
-        message: `Booking ${bookingId} begins on ${formatLongDate(checkIn)}. Please speak to a member of our team — we’ll gladly help.`,
-      });
-    }
-    if (today >= checkOut) {
-      return Response.json({
-        state: "failed",
-        reason: "notToday",
-        message: `Booking ${bookingId} ended on ${formatLongDate(checkOut)}. Please speak to a member of our team — we’ll gladly help.`,
-      });
-    }
+    // This is a demo: a booking checks in on any day, not only between arrival
+    // and departure, so every date the guest picked can be tried at once.
     // The signed booking must also match our own records, when we still have them.
     const record = bookings.get(bookingId);
     if (record && (record.checkIn !== checkIn || record.checkOut !== checkOut)) {

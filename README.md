@@ -70,7 +70,9 @@ not when it builds. You can run `npm run build` without setting them.
 
 1.  Open `http://localhost:3002` and click **Step inside**.
 1.  Choose the arrival date, the departure date, and the number of guests, and
-    then click a room.
+    then click a room. Every choice leads to a booking: arrival is today or
+    within a year, a stay is 1 to 30 nights, and every room takes up to 4
+    guests. Values outside these limits are moved into them.
 1.  Scan the QR code with your wallet app, and then share the requested data:
     name, date of birth, nationality, and address.
 1.  Check the details on the page, and then click **Confirm booking**.
@@ -105,8 +107,9 @@ The app uses EUDIPLO three times:
     `guests`.
 1.  **Check-in (`/reception`):** the server starts the `booking-check`
     presentation, which accepts only bookings that The Pearls signed. The
-    server then checks that today is between the arrival day and the day
-    before departure, and that the dates match its own record of the booking.
+    server then checks that the dates match its own record of the booking.
+    Reception checks a booking in on any day, so a booking for later dates
+    can be tried right away.
 
 The browser polls the server every 2 seconds until EUDIPLO reports a result.
 The total price of a stay includes a city tax of €3.50 per guest and night.

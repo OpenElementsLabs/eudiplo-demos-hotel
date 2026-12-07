@@ -10,11 +10,16 @@ export const hotel = {
 /** The guest who books must be at least this old on the day of arrival. */
 export const MIN_GUEST_AGE = 16;
 
+/** Stay bar limits. Larger values are moved into range (app/actions.ts). */
+export const MAX_DAYS_AHEAD = 365;
+export const MAX_NIGHTS = 30;
+export const MAX_GUESTS = 4;
+
 export const rooms = {
-  linen: { photo: "/photos/room-linen.jpg", name: "The Linen Room", size: 32, features: ["Garden view", "Rain shower"], pricePerNight: 480, maxGuests: 2, floor: 2 },
-  riva: { photo: "/photos/room-riva.jpg", name: "Riva Junior Suite", size: 48, features: ["Lake view", "Reading nook"], pricePerNight: 720, maxGuests: 2, floor: 3 },
-  terrazza: { photo: "/photos/room-terrazza.jpg", name: "Terrazza Suite", size: 64, features: ["Private terrace", "Fireplace"], pricePerNight: 1150, maxGuests: 3, floor: 4 },
-  residence: { photo: "/photos/room-residence.jpg", name: "The Pearl Residence", size: 140, features: ["Panoramic lake", "Butler service"], pricePerNight: 2600, maxGuests: 4, floor: 5 },
+  linen: { photo: "/photos/room-linen.jpg", name: "The Linen Room", size: 32, features: ["Garden view", "Rain shower"], pricePerNight: 480, floor: 2 },
+  riva: { photo: "/photos/room-riva.jpg", name: "Riva Junior Suite", size: 48, features: ["Lake view", "Reading nook"], pricePerNight: 720, floor: 3 },
+  terrazza: { photo: "/photos/room-terrazza.jpg", name: "Terrazza Suite", size: 64, features: ["Private terrace", "Fireplace"], pricePerNight: 1150, floor: 4 },
+  residence: { photo: "/photos/room-residence.jpg", name: "The Pearl Residence", size: 140, features: ["Panoramic lake", "Butler service"], pricePerNight: 2600, floor: 5 },
 } as const;
 
 /** "€1,150" */

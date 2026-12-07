@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MAX_DAYS_AHEAD, MAX_GUESTS, MAX_NIGHTS } from "@/lib/hotel";
 import { Icon } from "./icons";
 
 /** "Fri, 14 May 2027" */
@@ -53,11 +54,15 @@ export default function StayBar({ today }: { today: string }) {
           name="checkIn"
           value={checkIn}
           min={today}
+          max={addDays(today, MAX_DAYS_AHEAD)}
           required
           onClick={pick}
           onChange={(e) => {
             setCheckIn(e.target.value);
-            if (e.target.value && checkOut <= e.target.value) setCheckOut(addDays(e.target.value, 1));
+            const arrival = e.target.value;
+            if (arrival && (checkOut <= arrival || checkOut > addDays(arrival, MAX_NIGHTS))) {
+              setCheckOut(addDays(arrival, 1));
+            }
           }}
         />
       </label>
@@ -74,6 +79,7 @@ export default function StayBar({ today }: { today: string }) {
           name="checkOut"
           value={checkOut}
           min={addDays(checkIn || today, 1)}
+          max={addDays(checkIn || today, MAX_NIGHTS)}
           required
           onClick={pick}
           onChange={(e) => setCheckOut(e.target.value)}
@@ -84,7 +90,7 @@ export default function StayBar({ today }: { today: string }) {
         <span className="stay-text">
           <span className="stay-label">Guests</span>
           <select form="stay" name="guests" defaultValue="2" className="stay-value">
-            {[1, 2, 3, 4].map((n) => (
+            {Array.from({ length: MAX_GUESTS }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
                 {n} {n === 1 ? "adult" : "adults"}
               </option>
