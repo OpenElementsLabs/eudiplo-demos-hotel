@@ -12,7 +12,7 @@ import IssuePanel from "./issue-panel";
 /** Step 3: confirmed booking, then the booking credential goes into the wallet. */
 export default async function Confirmation() {
   const booking = bookings.get((await cookies()).get(BOOKING_COOKIE)?.value);
-  if (!booking) redirect("/");
+  if (!booking) redirect("/hotel");
   if (booking.status !== "confirmed" || !booking.guest) redirect("/book");
 
   const firstName = displayName(booking.guest.givenName);

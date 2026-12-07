@@ -17,7 +17,7 @@ function formatAddress({ street_address, postal_code, locality, country }: Guest
 /** Step 2: the guest registers by sharing data from their PID, checks it, then confirms. */
 export default async function Book() {
   const booking = bookings.get((await cookies()).get(BOOKING_COOKIE)?.value);
-  if (!booking) redirect("/");
+  if (!booking) redirect("/hotel");
   if (booking.status === "confirmed") redirect("/booking");
   const { guest } = booking;
 

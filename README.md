@@ -16,6 +16,10 @@ npm install
 npm run dev                  # http://localhost:3002
 ```
 
+`/` is the demo intro (demo 02 of 03); the hotel site is at `/hotel`.
+`DEMO_HUB_URL` and `NEXT_DEMO_URL` set the intro's links to the demo
+overview and to the next demo (Demo Government).
+
 ## Hotel rules (the business logic)
 
 - The guest who books must be **16 or older on the day of arrival** (from the PID's birth date).

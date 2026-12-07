@@ -1,98 +1,57 @@
-import { formatEuro, hotel, hotelToday, rooms } from "@/lib/hotel";
-import { SiteFooter, SiteHeader } from "./chrome";
-import { startBooking } from "./actions";
-import StayBar from "./stay-bar";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Logo } from "./chrome";
 
-const errors: Record<string, string> = {
-  room: "Please choose a room.",
-  dates: "Please choose an arrival date from today on.",
-  nights: "Stays are between 1 and 14 nights.",
-  guests: "Too many guests for this room.",
+export const metadata: Metadata = {
+  title: "The Pearls · EUDIPLO demo",
+  description:
+    "Demo: a hotel that verifies the guest's identity from the EU Digital Identity Wallet and issues the booking back into it.",
 };
 
-const entries = Object.entries(rooms) as [keyof typeof rooms, (typeof rooms)[keyof typeof rooms]][];
-
-export default async function Home({ searchParams }: PageProps<"/">) {
-  const { error } = await searchParams;
-  const today = hotelToday();
+/** Intro of the demo: what it shows, then into the hotel. */
+export default async function Intro() {
+  await connection(); // read the URLs at request time, not at build time
+  const hubUrl = process.env.DEMO_HUB_URL ?? "http://localhost:3003";
+  const nextUrl = process.env.NEXT_DEMO_URL ?? "http://localhost:3000";
 
   return (
-    <>
-      <SiteHeader />
-      <main className="home">
-        {/* One form: the stay fields in the hero and a submit button per room card. */}
-        <form action={startBooking} id="stay" />
-
-        <section className="hero" aria-labelledby="hero-title">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static photo */}
-          <img src="/photos/hero-terrace.jpg" alt="A stone terrace over the lake at golden hour" />
-          <div className="hero-inner">
-            <div className="hero-text">
-              <p className="eyebrow">Tremezzina · Lake Como · Since 1912</p>
-              <h1 id="hero-title">
-                A quieter way <br />
-                to arrive.
-              </h1>
-            </div>
-            <StayBar today={today} />
-            {typeof error === "string" && errors[error] && (
-              <p className="alert" role="alert">
-                {errors[error]}
-              </p>
-            )}
-          </div>
-        </section>
-
-        <section className="intro" aria-labelledby="intro-label">
-          <span className="pearl-dot" aria-hidden="true" />
-          <p className="intro-text">
-            Thirty-two rooms on the western shore of Lake Como. Linen, light and long mornings — and an arrival with no
-            queue and no paperwork.
+    <main className="welcome">
+      <div className="welcome-text">
+        <Logo size={40} />
+        <div className="welcome-copy">
+          <p className="welcome-step">EUDIPLO demo 02 / 03 · Verify &amp; issue</p>
+          <h1>
+            <em>The</em> Pearls
+          </h1>
+          <p className="welcome-lead">
+            The wallet in both directions: the guest’s identity arrives verified from the wallet — no forms — and the
+            booking is issued back into it, for a check-in in seconds.
           </p>
-          <p className="eyebrow" id="intro-label">
-            Welcome to {hotel.name}
-          </p>
-        </section>
+          <p className="welcome-note">A demonstration experience by Open Elements · Built on EUDIPLO · not a real hotel</p>
+          <Link href="/hotel" className="welcome-cta">
+            Step inside <span aria-hidden="true">→</span>
+          </Link>
+          <nav className="welcome-links" aria-label="Demos">
+            <a href={hubUrl}>
+              <span aria-hidden="true">←</span> Back to overview
+            </a>
+            <a href={nextUrl}>
+              Next: Demo Government <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </div>
+      </div>
 
-        <section className="rooms" id="rooms" aria-labelledby="rooms-title">
-          <header className="section-head">
-            <div>
-              <p className="eyebrow">Rooms &amp; Suites</p>
-              <h2 id="rooms-title">Four ways to stay</h2>
-            </div>
-            <p className="section-note">Pick a room to continue. You register with your EUDI wallet next.</p>
-          </header>
-
-          <div className="room-grid">
-            {entries.map(([id, room]) => (
-              <article key={id} className="room-card">
-                {/* eslint-disable-next-line @next/next/no-img-element -- static photo */}
-                <img src={room.photo} alt="" />
-                <div className="room-title">
-                  <h3>
-                    <button form="stay" type="submit" name="roomType" value={id}>
-                      {room.name}
-                    </button>
-                  </h3>
-                  <p className="room-price">
-                    {formatEuro(room.pricePerNight)} <span>/ night</span>
-                  </p>
-                </div>
-                <ul className="room-meta">
-                  <li>{room.size} m²</li>
-                  {room.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* eslint-disable-next-line @next/next/no-img-element -- static photo */}
-        <img className="detail" src="/photos/detail-bathtub.jpg" alt="A stone bathtub by a window over the lake" />
-      </main>
-      <SiteFooter />
-    </>
+      <figure className="welcome-photo">
+        <div className="welcome-frame">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static photo, same as the room cards */}
+          <img src="/photos/room-linen.jpg" alt="A sunlit bedroom with linen sheets and an open door to the lake" />
+        </div>
+        <figcaption>
+          The Linen Room, morning light <span className="welcome-dot" aria-hidden="true" />
+        </figcaption>
+      </figure>
+    </main>
   );
 }

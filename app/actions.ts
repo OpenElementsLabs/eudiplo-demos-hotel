@@ -16,13 +16,13 @@ export async function startBooking(formData: FormData) {
   const guests = Number(formData.get("guests"));
   const today = hotelToday();
 
-  if (!isRoomId(roomType)) redirect("/?error=room");
+  if (!isRoomId(roomType)) redirect("/hotel?error=room");
   if (!DATE.test(checkIn) || !DATE.test(checkOut) || checkIn < today || checkIn > addDays(today, 365)) {
-    redirect("/?error=dates");
+    redirect("/hotel?error=dates");
   }
   const stay = nights(checkIn, checkOut);
-  if (stay < 1 || stay > 14) redirect("/?error=nights");
-  if (!Number.isInteger(guests) || guests < 1 || guests > rooms[roomType].maxGuests) redirect("/?error=guests");
+  if (stay < 1 || stay > 14) redirect("/hotel?error=nights");
+  if (!Number.isInteger(guests) || guests < 1 || guests > rooms[roomType].maxGuests) redirect("/hotel?error=guests");
 
   const id = newBookingId();
   bookings.save({
@@ -52,7 +52,7 @@ async function currentDraft() {
 /** Step 2b: the guest has checked the details from their wallet and confirms. */
 export async function confirmBooking() {
   const booking = await currentDraft();
-  if (!booking) redirect("/");
+  if (!booking) redirect("/hotel");
   if (!booking.guest) redirect("/book");
   booking.status = "confirmed";
   bookings.save(booking);
@@ -62,7 +62,7 @@ export async function confirmBooking() {
 /** Drops the details from the wallet, so the guest can scan again. */
 export async function scanAgain() {
   const booking = await currentDraft();
-  if (!booking) redirect("/");
+  if (!booking) redirect("/hotel");
   booking.guest = undefined;
   booking.registeredAt = undefined;
   bookings.save(booking);
@@ -72,5 +72,5 @@ export async function scanAgain() {
 /** Forgets this browser's booking and starts over. */
 export async function startOver() {
   (await cookies()).delete(BOOKING_COOKIE);
-  redirect("/");
+  redirect("/hotel");
 }

@@ -24,12 +24,12 @@ export function SiteHeader() {
   return (
     <header className="site overlay">
       <nav aria-label="Main" className="site-menu">
-        <Link href="/#rooms">Rooms &amp; Suites</Link>
+        <Link href="/hotel#rooms">Rooms &amp; Suites</Link>
         <span>Dining</span>
         <span>Spa</span>
         <span>The Lake</span>
       </nav>
-      <Link href="/" aria-label="The Pearls, home" className="site-logo">
+      <Link href="/hotel" aria-label="The Pearls, home" className="site-logo">
         <Logo light />
       </Link>
       <div className="site-actions">
@@ -51,13 +51,13 @@ export function CheckoutHeader({ step }: { step: 1 | 2 | 3 }) {
   return (
     <>
       <header className="checkout">
-        <Link href="/#rooms" className="back">
+        <Link href="/hotel#rooms" className="back">
           <span className="flip">
             <Icon name="arrow" size={16} />
           </span>
           Rooms &amp; Suites
         </Link>
-        <Link href="/" aria-label="The Pearls, home" className="checkout-logo">
+        <Link href="/hotel" aria-label="The Pearls, home" className="checkout-logo">
           <Logo />
         </Link>
         <p className="help">
