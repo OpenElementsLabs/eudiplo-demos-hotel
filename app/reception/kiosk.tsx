@@ -94,14 +94,13 @@ export default function Kiosk({ timeZone, roomPhotos }: { timeZone: string; room
   }
 
   if (phase === "failed" && flow.reason !== "expired") {
-    const notToday = flow.reason === "notToday";
     return (
       <main className="kiosk problem" role="alert">
         <Logo />
         <span className="problem-icon">
-          <Icon name={notToday ? "calendar" : "close"} size={30} />
+          <Icon name="close" size={30} />
         </span>
-        <h1>{notToday ? "This booking isn’t valid for today." : "We couldn’t check this booking."}</h1>
+        <h1>We couldn’t check this booking.</h1>
         <p className="lead">{flow.message ?? "Please speak to a member of our team — we’ll gladly help."}</p>
         <button type="button" className="cta ghost" onClick={start}>
           Scan another booking

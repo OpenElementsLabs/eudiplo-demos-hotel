@@ -5,9 +5,6 @@ import StayBar from "@/app/stay-bar";
 
 const errors: Record<string, string> = {
   room: "Please choose a room.",
-  dates: "Please choose an arrival date from today on.",
-  nights: "Stays are between 1 and 14 nights.",
-  guests: "Too many guests for this room.",
 };
 
 const entries = Object.entries(rooms) as [keyof typeof rooms, (typeof rooms)[keyof typeof rooms]][];
