@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { createOffer, getSession, ids } from "@/lib/eudiplo";
-import { hotel, rooms } from "@/lib/hotel";
+import { displayName, formatStay, hotel, rooms } from "@/lib/hotel";
 import { qrDataUrl } from "@/lib/qr";
 import { BOOKING_COOKIE, bookings } from "@/lib/store";
 
@@ -22,9 +22,11 @@ export async function POST() {
       {
         booking_id: booking.id,
         hotel: hotel.name,
-        given_name: booking.guest.givenName,
-        family_name: booking.guest.familyName,
+        // The PID has names in capitals; the booking has them as in "Erika Mustermann".
+        given_name: displayName(booking.guest.givenName),
+        family_name: displayName(booking.guest.familyName),
         room_type: rooms[booking.roomType].name,
+        stay: formatStay(booking.checkIn, booking.checkOut),
         check_in: booking.checkIn,
         check_out: booking.checkOut,
         guests: booking.guests,
